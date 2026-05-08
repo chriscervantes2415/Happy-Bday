@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2b1055, #080014 70%);
+      color: #fff;
+      font-family: "Courier New", monospace;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 7vw, 5rem);
+      margin: 0 0 20px;
+      color: #ffde59;
+      text-shadow:
+        0 0 10px #ffde59,
+        0 0 25px #ff6ec7,
+        0 0 45px #ff6ec7;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    pre {
+      font-size: clamp(0.75rem, 2vw, 1.2rem);
+      line-height: 1.2;
+      color: #8efcff;
+      text-shadow: 0 0 10px #8efcff;
+      margin: 0 auto 24px;
+      white-space: pre;
+    }
+
+    .message {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: #ffffff;
+      text-shadow: 0 0 12px #ffffff;
+      animation: pulse 2s infinite;
+    }
+
+    .button {
+      margin-top: 24px;
+      padding: 12px 22px;
+      border: 2px solid #ffde59;
+      border-radius: 999px;
+      background: transparent;
+      color: #ffde59;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ffde59;
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      background: #ffde59;
+      color: #1b0035;
+      transform: scale(1.08);
+    }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      opacity: 0.9;
+      animation: fall linear infinite;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      font-size: 48px;
+      animation: rise linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 10px #ffde59,
+          0 0 20px #ff6ec7;
+      }
+      to {
+        text-shadow:
+          0 0 20px #ffde59,
+          0 0 40px #ff6ec7,
+          0 0 70px #ff6ec7;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    @keyframes rise {
+      to {
+        transform: translateY(-130vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>HAPPY BIRTHDAY!</h1>
+
+    <pre>
+        i i i i i
+       |:H:a:p:p:y:|
+     __|___________|__
+    |^^^^^^^^^^^^^^^^^|
+    |   BIRTHDAY!!!   |
+    |_________________|
+       \  ^  ^  ^  /
+        \_________/
+    </pre>
+
+    <div class="message" id="message">
+      Wishing you joy, laughter, cake, and magic today!
+    </div>
+
+    <button class="button" onclick="changeMessage()">Make a Wish ✨</button>
+  </div>
+
+  <script>
+    const messages = [
+      "Wishing you joy, laughter, cake, and magic today!",
+      "May your birthday be as awesome as you are!",
+      "Another year older, brighter, and cooler!",
+      "Hope your day is full of smiles and surprises!",
+      "Cake calories do not count today!"
+    ];
+
+    function changeMessage() {
+      const message = document.getElementById("message");
+      const random = Math.floor(Math.random() * messages.length);
+      message.textContent = messages[random];
+
+      for (let i = 0; i < 30; i++) {
+        createConfetti();
+      }
+    }
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+
+      const colors = ["#ffde59", "#ff6ec7", "#8efcff", "#ffffff", "#7cff6b"];
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.remove();
+      }, 4000);
+    }
+
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.textContent = ["🎈", "🎉", "🎂", "✨"][Math.floor(Math.random() * 4)];
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = Math.random() * 5 + 6 + "s";
+
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 11000);
+    }
+
+    setInterval(createBalloon, 900);
+    setInterval(createConfetti, 180);
+  </script>
+</body>
+</html>
